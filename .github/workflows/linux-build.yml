@@ -40,7 +40,8 @@ jobs:
           return 1
         }
 
-        retry_apt update -y -o Acquire::Retries=3
+        # Accept only repository Label metadata changes; keep Origin, Suite and Codename protected.
+        retry_apt update -y -o Acquire::Retries=3 -o Acquire::AllowReleaseInfoChange::Label=true
         retry_apt install -yq --no-install-recommends \
           autoconf \
           autoconf-archive \
