@@ -461,3 +461,42 @@ Aucune fusion, aucun changement de secret ou de permission, aucune relance manue
 - PR #2, #3, #7 et #8 : leurs derniers heads connus conservent Linux x86_64 **cancelled** sans runner/étape ; Linux ARM64 et les autres plateformes de leurs runs de référence sont **success**. PR #6 reste entièrement **success** sur Linux x86_64/ARM64, Windows MSVC, MSYS2 et macOS.
 - Aucun échec de compilation n'est constaté sur les derniers jobs terminaux des heads courants contrôlés. Les annulations x86_64 sont des problèmes d'attribution du runner, pas des échecs de compilation. Pour PR #5 macOS ARM64, la relance est encore en cours.
 - Les blocages P0 restent : validation Linux Mint x86_64 pour les PR #2/#3/#4/#5/#7/#8 ; revue indépendante et intégration du correctif de sécurité PR #5 ; confirmation du périmètre effectif de `GH_PAT` (secret inaccessible en lecture). Ne pas démarrer P2/P3. Le runner Linux Mint doit être vérifié localement avec `systemctl status actions.runner.claudeia206-VMPK.linux-UX303LA.service` et `journalctl -u actions.runner.claudeia206-VMPK.linux-UX303LA.service -n 100 --no-pager`.
+
+## Suivi factuel — 01/12/2026
+
+### PR #9 — correctif ciblé APT, head `008d4361a8808b368b9e4be86b5f15ed2aef3df2`
+
+- Le run Linux [46245734490](https://github.com/claudeia206/VMPK/actions/runs/46245734490) est terminé avec conclusion globale `cancelled` : Linux ARM64 job `141292332789` **success** sur toutes les étapes (installation système, vcpkg, Qt, Drumstick local, configuration, build VMPK, installation, AppDir et AppImage) ; Linux x86_64 job `141292333095` **cancelled**.
+- Pour Linux x86_64, l'API renvoie `steps: null`, `logs_url: null` et aucun runner/identifiant de runner. Le téléchargement des logs renvoie `404 BlobNotFound`. Aucune étape de build n'a commencé ; ce n'est pas un échec de compilation démontré et le correctif APT n'est pas validé sur Linux Mint x86_64.
+- Windows MSVC x64/ARM64 : **success** ([run 46245734456](https://github.com/claudeia206/VMPK/actions/runs/46245734456)) ; installeurs EXE et répertoires d'installation présents.
+- Windows MSYS2 ucrt64/clang64/clangarm64 : **success** ([run 46245734531](https://github.com/claudeia206/VMPK/actions/runs/46245734531)) ; aucun artefact de packaging prévu.
+- macOS x86_64/ARM64 : **success** ([run 46245734552](https://github.com/claudeia206/VMPK/actions/runs/46245734552)) ; ZIP présents.
+- Artefacts non expirés au contrôle : AppDir ARM64 `15304746042`, AppImage ARM64 `15304401805` ; EXE Windows x64/ARM64 `15304720008`/`15304052476`, installations MSVC ARM64/x64 `15303889090`/`15303764256` ; ZIP macOS x86_64/ARM64 `15304475962`/`15303624840`. Expiration annoncée : 27/02/2027. Aucun artefact Linux x86_64.
+- La correction `Acquire::AllowReleaseInfoChange::Label=true` est donc validée par une compilation/installation/packaging ARM64 complète et par les workflows Windows/MSYS2/macOS, mais reste en attente de validation x86_64.
+
+### PR #4 — diagnostic APT confirmé
+
+- Le run Linux [46128305104](https://github.com/claudeia206/VMPK/actions/runs/46128305104), job `140927739350`, a terminé en **failure** à l'étape `Install system dependencies`. Les étapes CMake, vcpkg, Qt, Drumstick et build VMPK sont `skipped`.
+- Les logs disponibles montrent le changement du champ APT `Label` du PPA `ondrej/php` vers `PPA for PHP (deprecated)`, puis l'échec de `apt-get update` après les tentatives de reprise. PR #9 traite ce point précis ; elle ne permet pas encore de conclure pour x86_64 faute de runner attribué.
+- Windows MSVC, MSYS2 et macOS du run PR #4 sont **success** ; Linux ARM64 est **success** avec AppDir/AppImage.
+
+### PR #5 — sécurité
+
+- La relance macOS x86_64/ARM64 est maintenant entièrement **success**, jobs `140927519096` et `140927517828` (compilation, packaging et upload).
+- Linux ARM64 reste **success** ; Linux x86_64 est **cancelled**, job `139789758974`, sans étape ni log.
+- Le test de régression de la politique de branches reste **success** ([run 45785092873](https://github.com/claudeia206/VMPK/actions/runs/45785092873)).
+- La seule revue GitHub enregistrée reste `COMMENTED`, par l'auteur du dépôt ; aucune approbation indépendante n'est enregistrée. Le workflow vulnérable est toujours présent sur `devel` (blob `a071d19bcd196bb680b9c41feead2e572aba6dc5`) ; la version corrigée est dans la branche PR #5 (blob `1f4268b90df87b6263cb02d8e23f2e3b36c9491a`). Ne pas considérer le correctif comme intégré.
+
+### Blocages P0 et action locale
+
+- PR #3 : le pin Drumstick `23da19d05ad511bd9140a2d00eedead2ae5bac1a` est documenté et validé sur ARM64 ; x86_64 reste non validé faute de runner.
+- PR #7 : `contents: read` validé sur ARM64 seulement ; x86_64 reste non validé.
+- PR #5 : intégration en attente d'une revue indépendante et d'une décision de fusion humaine.
+- `GH_PAT` et son périmètre effectif restent non inspectables ; aucun secret n'a été lu ou modifié.
+- Le runner Linux Mint doit être diagnostiqué localement :
+  `sudo systemctl status actions.runner.claudeia206-VMPK.linux-UX303LA.service --no-pager`
+  puis
+  `sudo journalctl -u actions.runner.claudeia206-VMPK.linux-UX303LA.service -n 100 --no-pager`.
+- PR #1 reste **merged** (head `b70b9ab3d710c4e8f7269fa8c0ba0bda68ab25e2`, merge `295fd10b688d36b0b06fc6aba6cb56d0e32c68a2`) ; ses jobs Linux x86_64/ARM64, Windows MSVC/MSYS2 et macOS sont tous **success**.
+
+Aucune tâche x86_64 n'est cochée sur la seule base d'un job annulé. Aucun merge, aucune relance manuelle, aucun changement de secret/permission et aucun test MIDI matériel ne sont revendiqués.
