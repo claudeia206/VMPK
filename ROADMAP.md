@@ -500,3 +500,16 @@ Aucune fusion, aucun changement de secret ou de permission, aucune relance manue
 - PR #1 reste **merged** (head `b70b9ab3d710c4e8f7269fa8c0ba0bda68ab25e2`, merge `295fd10b688d36b0b06fc6aba6cb56d0e32c68a2`) ; ses jobs Linux x86_64/ARM64, Windows MSVC/MSYS2 et macOS sont tous **success**.
 
 Aucune tâche x86_64 n'est cochée sur la seule base d'un job annulé. Aucun merge, aucune relance manuelle, aucun changement de secret/permission et aucun test MIDI matériel ne sont revendiqués.
+
+
+## Contrôle CI complémentaire — 03/12/2026
+
+Branche documentaire contrôlée : `docs/ci-build-matrix-and-roadmap-status`, head de run `f0221eca3193ff8ce728d1ff9c425738a79e0360`.
+
+- Run Linux [46605502990](https://github.com/claudeia206/VMPK/actions/runs/46605502990) : Linux ARM64, job `143329868314`, **success** après relance. Les 14 étapes réussissent, notamment installation système, CMake, vcpkg, Qt, Drumstick construit depuis les sources, vérification de Drumstick, configuration, build VMPK, installation, archive AppDir et upload AppImage.
+- Linux x86_64, job `143329870889`, **cancelled** ; `steps: null`, aucun log ni attribution de runner exploitable. Aucune compilation x86_64 n'a commencé ; ce n'est pas un échec de compilation démontré.
+- Artefacts ARM64 non expirés : AppImage [15586981008](https://github.com/claudeia206/VMPK/actions/runs/46605502990/artifacts/15586981008), AppDir [15586396869](https://github.com/claudeia206/VMPK/actions/runs/46605502990/artifacts/15586396869), expiration API 02/03/2027. Aucun artefact Linux x86_64.
+- Run macOS [46605502745](https://github.com/claudeia206/VMPK/actions/runs/46605502745) : x86_64, job `143331009605`, **success** (build, packaging, upload) ; ARM64, job `143331007009`, **cancelled**, `steps: null`, aucun log/runner attribué visible. Aucun ZIP ARM64 revendiqué pour ce run.
+- Le run MSVC [46605502820](https://github.com/claudeia206/VMPK/actions/runs/46605502820) et le run MSYS2 [46605502709](https://github.com/claudeia206/VMPK/actions/runs/46605502709) avaient été relevés en **success** au contrôle précédent ; leurs artefacts MSVC restent disponibles et MSYS2 ne publie pas d'artefact.
+
+Conclusion : la relance confirme la chaîne Linux ARM64 complète après l'incident HTTP 618, mais ne valide pas Linux x86_64. Le runner self-hosted reste le blocage P0 pour cette architecture. macOS ARM64 doit également être relancé/attribué avant de déclarer la matrice complète. PR #1 reste fusionnée et inchangée ; aucune fusion supplémentaire, aucun changement de secret/permission et aucun test MIDI matériel ne sont revendiqués.
