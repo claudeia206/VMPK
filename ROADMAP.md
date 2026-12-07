@@ -513,3 +513,46 @@ Branche documentaire contrôlée : `docs/ci-build-matrix-and-roadmap-status`, he
 - Le run MSVC [46605502820](https://github.com/claudeia206/VMPK/actions/runs/46605502820) et le run MSYS2 [46605502709](https://github.com/claudeia206/VMPK/actions/runs/46605502709) avaient été relevés en **success** au contrôle précédent ; leurs artefacts MSVC restent disponibles et MSYS2 ne publie pas d'artefact.
 
 Conclusion : la relance confirme la chaîne Linux ARM64 complète après l'incident HTTP 618, mais ne valide pas Linux x86_64. Le runner self-hosted reste le blocage P0 pour cette architecture. macOS ARM64 doit également être relancé/attribué avant de déclarer la matrice complète. PR #1 reste fusionnée et inchangée ; aucune fusion supplémentaire, aucun changement de secret/permission et aucun test MIDI matériel ne sont revendiqués.
+
+## Contrôle factuel — 07/12/2026
+
+### PR #1 — clôture vérifiée
+
+- [PR #1](https://github.com/claudeia206/VMPK/pull/1) est `closed` et `merged` dans `devel`. Head historique : `b70b9ab3d710c4e8f7269fa8c0ba0bda68ab25e2` ; merge commit : [295fd10](https://github.com/claudeia206/VMPK/commit/295fd10b688d36b0b06fc6aba6cb56d0e32c68a2). Les runs associés au head PR #1 sont tous terminés en `success` : Linux, Windows MSVC, Windows MSYS2 et macOS. Le run Linux de référence [42338619625](https://github.com/claudeia206/VMPK/actions/runs/42338619625) valide Linux x86_64 et ARM64 ; aucun nouveau travail n'est effectué sur cette branche historique.
+
+### PR #4 — head contrôlé
+
+- PR #4 reste ouverte vers `devel`, head `d4bb5eca8f46da39b44e10d2c6d86c1fab5226bf` (`docs/ci-build-matrix-and-roadmap-status`). Dernière campagne de build visible : [run Linux 47069534863](https://github.com/claudeia206/VMPK/actions/runs/47069534863), [MSVC 47069535152](https://github.com/claudeia206/VMPK/actions/runs/47069535152), [MSYS2 47069535022](https://github.com/claudeia206/VMPK/actions/runs/47069535022), [macOS 47069534878](https://github.com/claudeia206/VMPK/actions/runs/47069534878), déclenchée le 03/12/2026.
+
+| Cible | Job | Conclusion |
+|---|---:|---|
+| Linux ARM64 | 144125085658 | `success` |
+| Linux x86_64 | 144125086112 | `cancelled` |
+| Windows MSVC x64 | 144125087138 | `success` |
+| Windows MSVC ARM64 | 144125087693 | `success` |
+| MSYS2 ucrt64 | 144125087272 | `success` |
+| MSYS2 clang64 | 144125087148 | `success` |
+| MSYS2 clangarm64 | 144125086821 | `success` |
+| macOS x86_64 | 144125086343 | `success` |
+| macOS ARM64 | 144125086880 | `success` |
+
+- Le job Linux x86_64 est annulé sans étape de build exploitable ; la récupération des logs le 07/12 renvoie `404 BlobNotFound`. L'absence d'attribution du runner self-hosted est le blocage observé ; aucune cause de compilation n'est démontrée.
+- Les jobs macOS ARM64 et x86_64 de cette campagne sont tous deux `success`, contrairement à la campagne du 01/12 où macOS ARM64 avait été annulé. Ne pas recopier l'ancien statut comme état courant.
+- Les artefacts Linux ARM64 AppDir [15700799841](https://github.com/claudeia206/VMPK/actions/runs/47069534863/artifacts/15700799841) et AppImage [15702700079](https://github.com/claudeia206/VMPK/actions/runs/47069534863/artifacts/15702700079) sont présents. Les artefacts MSVC et macOS sont publiés dans leurs runs respectifs ; aucun artefact MSYS2 n'est prévu. Aucun artefact Linux x86_64 n'est produit par cette campagne.
+- Les deux contrôles `Check pull request branch` du head `d4bb5ec` ([47069531019](https://github.com/claudeia206/VMPK/actions/runs/47069531019), [47069577684](https://github.com/claudeia206/VMPK/actions/runs/47069577684)) ont `startup_failure`. Les logs ne sont pas disponibles dans les données récupérées ; aucune cause précise n'est attribuée.
+- Aucune revue formelle n'est enregistrée pour PR #4.
+
+### PR P0 et revues
+
+- PR #3 (`6d6472b`), #5 (`78a8f3e`), #7 (`586e364`) et #9 (`008d436`) restent ouvertes. Les contrôles précédemment documentés montrent Linux ARM64 et les autres plateformes concernées réussis, mais Linux x86_64 demeure non validé faute de runner attribué. Les jobs annulés ne sont ni des succès ni des échecs de compilation.
+- PR #5 n'a qu'une revue `COMMENTED` de `claudeia206` (20/11/2026), pas d'approbation indépendante. Le test ciblé de sécurité [45785092873](https://github.com/claudeia206/VMPK/actions/runs/45785092873) est un succès, mais la revue indépendante et l'intégration restent ouvertes.
+- PR #4 reste sans revue formelle. Aucune issue ouverte n'a été retournée lors du dernier contrôle de recherche.
+- Le secret `GH_PAT` et ses droits effectifs ne sont pas lisibles par la connexion GitHub ; aucune valeur n'a été consultée ni modifiée.
+
+### État et prochaine dépendance
+
+- PR #1 et ses critères historiques sont terminés ; ne pas confondre cette validation avec les builds plus récents des autres PR.
+- P0 reste ouvert : validation Linux Mint x86_64 sur les PR pertinentes, revue indépendante/intégration du durcissement PR #5, vérification administrative du périmètre de `GH_PAT` et audit de la duplication YAML. P1 reste en attente ; aucun travail P2/P3 n'est démarré.
+- Action locale requise pour le runner : `sudo systemctl status actions.runner.claudeia206-VMPK.linux-UX303LA.service --no-pager`, puis `sudo journalctl -u actions.runner.claudeia206-VMPK.linux-UX303LA.service -n 100 --no-pager`. Les données GitHub prouvent l'absence d'attribution sur le job annulé, pas l'état du service systemd local.
+
+Aucune fusion, relance manuelle, modification de secret/permission ou validation MIDI matérielle n'est revendiquée dans ce contrôle.
