@@ -27,7 +27,7 @@
 
 | Domaine | Priorité | État | Condition de sortie |
 |---|---:|---|---|
-| Stabilisation de la PR #1 et CI multiplateforme | P0 | En cours | Linux x86_64 + ARM64 verts ; autres jobs examinés ; revue terminée |
+| Stabilisation de la PR #1 et CI multiplateforme | P0 | PR #1 fusionnée ; suivi des correctifs CI ultérieurs en cours | PR #1 validée sur Linux x86_64/ARM64, Windows MSVC, MSYS2 et macOS ; chaque PR corrective reste évaluée sur son propre head |
 | Cohérence des workflows et dépendances | P0 | En cours | Téléchargements, versions, permissions et packaging reproductibles |
 | Documentation d'installation et dépannage | P1 | À faire | Procédure testée sur les plateformes prises en charge |
 | Tests de non-régression | P1 | À faire | Tests automatisés utiles + scénarios manuels documentés |
@@ -38,15 +38,15 @@
 ## Phase 0 — Stabilisation et état des lieux (P0)
 
 - [x] Établir une roadmap en phases avec critères de sortie.
-- [ ] Finaliser la PR #1 : construction locale de Drumstick sur Linux et correction des téléchargements Windows/macOS.
-- [ ] Obtenir un résultat terminal **success** pour Linux x86_64 sur le runner Linux Mint self-hosted.
-- [x] Vérifier Linux ARM64 : le dernier résultat connu est vert.
-- [ ] Attendre et vérifier les résultats finaux Windows MSVC, Windows MSYS2 et macOS.
+- [x] Finaliser la PR #1 : construction locale de Drumstick sur Linux et correction des téléchargements Windows/macOS — fusionnée le 07/11/2026 (`295fd10`).
+- [x] Obtenir un résultat terminal **success** pour Linux x86_64 sur le runner Linux Mint self-hosted pour le head de PR #1 (`128301115613`, run `42338619625`).
+- [x] Vérifier Linux ARM64 pour le head de PR #1 (`128301115414`, run `42338619625`).
+- [x] Vérifier Windows MSVC, Windows MSYS2 et macOS pour le head de PR #1 : tous les workflows terminés en `success` (runs `42338619573`, `42338619619`, `42338619626`).
 - [ ] Examiner les logs de chaque job échoué ; distinguer problème de runner, téléchargement, dépendance, configuration, compilation et packaging.
 - [ ] Vérifier les artefacts réellement produits et leur contenu ; ne pas considérer un simple upload comme preuve d'installation fonctionnelle.
 - [ ] Comparer le diff de la PR avec `devel`, vérifier qu'il reste limité au problème CI et relire les workflows modifiés.
 
-**Critères de sortie :** les jobs requis sont terminés, les cibles Linux x86_64 et ARM64 sont vertes, les autres plateformes sont vertes ou leurs limites sont explicitement documentées ; la PR est prête pour revue. Aucune fusion automatique.
+**Critères de sortie :** satisfaits pour la PR #1, fusionnée après validation de ses deux architectures Linux et des autres plateformes. Les régressions et PR correctives ultérieures (notamment PR #9 : x86_64 toujours `queued` au contrôle du 12/12/2026) restent suivies séparément et ne remettent pas rétroactivement en cause les résultats de PR #1. Aucune fusion automatique des PR suivantes.
 
 ## Phase 1 — CI, compilation et packaging (P0)
 
