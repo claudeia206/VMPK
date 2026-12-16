@@ -46,7 +46,7 @@
 - [ ] Vérifier les artefacts réellement produits et leur contenu ; ne pas considérer un simple upload comme preuve d'installation fonctionnelle.
 - [ ] Comparer le diff de la PR avec `devel`, vérifier qu'il reste limité au problème CI et relire les workflows modifiés.
 
-**Critères de sortie :** satisfaits pour la PR #1, fusionnée après validation de ses deux architectures Linux et des autres plateformes. Les régressions et PR correctives ultérieures (notamment PR #9 : x86_64 toujours `queued` au contrôle du 12/12/2026) restent suivies séparément et ne remettent pas rétroactivement en cause les résultats de PR #1. Aucune fusion automatique des PR suivantes.
+**Critères de sortie :** satisfaits pour la PR #1, fusionnée après validation de ses deux architectures Linux et des autres plateformes. Les régressions et PR correctives ultérieures restent suivies séparément : au contrôle du 16/12/2026, Linux x86_64 est `cancelled` sur PR #9 (job `149855234540`, run `46245734490`) et PR #10 (job `150555503246`, run `48950255090`), sans étape exécutée ni log récupérable (`404 BlobNotFound`). Linux ARM64 est `success` sur ces deux runs ; Windows MSVC, Windows MSYS2 et macOS sont `success`. Ces annulations ne remettent pas rétroactivement en cause les résultats de PR #1 et ne valident pas les correctifs x86_64. Aucune fusion automatique des PR suivantes.
 
 ## Phase 1 — CI, compilation et packaging (P0)
 
