@@ -27,7 +27,7 @@
 
 | Domaine | Priorité | État | Condition de sortie |
 |---|---:|---|---|
-| Stabilisation de la PR #1 et CI multiplateforme | P0 | En cours | Linux x86_64 + ARM64 verts ; autres jobs examinés ; revue terminée |
+| Stabilisation de la PR #1 et CI multiplateforme | P0 | PR #1 fusionnée ; suivi des correctifs CI ultérieurs en cours | PR #1 validée sur Linux x86_64/ARM64, Windows MSVC, MSYS2 et macOS ; chaque PR corrective reste évaluée sur son propre head |
 | Cohérence des workflows et dépendances | P0 | En cours | Téléchargements, versions, permissions et packaging reproductibles |
 | Documentation d'installation et dépannage | P1 | À faire | Procédure testée sur les plateformes prises en charge |
 | Tests de non-régression | P1 | À faire | Tests automatisés utiles + scénarios manuels documentés |
@@ -38,15 +38,15 @@
 ## Phase 0 — Stabilisation et état des lieux (P0)
 
 - [x] Établir une roadmap en phases avec critères de sortie.
-- [ ] Finaliser la PR #1 : construction locale de Drumstick sur Linux et correction des téléchargements Windows/macOS.
-- [ ] Obtenir un résultat terminal **success** pour Linux x86_64 sur le runner Linux Mint self-hosted.
-- [x] Vérifier Linux ARM64 : le dernier résultat connu est vert.
-- [ ] Attendre et vérifier les résultats finaux Windows MSVC, Windows MSYS2 et macOS.
+- [x] Finaliser la PR #1 : construction locale de Drumstick sur Linux et correction des téléchargements Windows/macOS — fusionnée le 07/11/2026 (`295fd10`).
+- [x] Obtenir un résultat terminal **success** pour Linux x86_64 sur le runner Linux Mint self-hosted pour le head de PR #1 (`128301115613`, run `42338619625`).
+- [x] Vérifier Linux ARM64 pour le head de PR #1 (`128301115414`, run `42338619625`).
+- [x] Vérifier Windows MSVC, Windows MSYS2 et macOS pour le head de PR #1 : tous les workflows terminés en `success` (runs `42338619573`, `42338619619`, `42338619626`).
 - [ ] Examiner les logs de chaque job échoué ; distinguer problème de runner, téléchargement, dépendance, configuration, compilation et packaging.
 - [ ] Vérifier les artefacts réellement produits et leur contenu ; ne pas considérer un simple upload comme preuve d'installation fonctionnelle.
 - [ ] Comparer le diff de la PR avec `devel`, vérifier qu'il reste limité au problème CI et relire les workflows modifiés.
 
-**Critères de sortie :** les jobs requis sont terminés, les cibles Linux x86_64 et ARM64 sont vertes, les autres plateformes sont vertes ou leurs limites sont explicitement documentées ; la PR est prête pour revue. Aucune fusion automatique.
+**Critères de sortie :** satisfaits pour la PR #1, fusionnée après validation de Linux x86_64 et ARM64 ainsi que des plateformes Windows/macOS (head `b70b9ab3d710c4e8f7269fa8c0ba0bda68ab25e2`, merge `295fd10`). Les PR correctives restent suivies séparément. Dernière campagne disponible sur le head de PR #10 `a01553b242f6062d4b13fa4fc16dba0e4876eecb` (runs du 16/12/2026) : Linux ARM64 `success` (job `153279107004`), Linux x86_64 `cancelled` (job `153279106848`, aucune étape exécutée et aucun runner attribué dans les données du job) ; Windows MSVC x64/ARM64 `success` (jobs `153279106485`, `153279106978`) ; MSYS2 ucrt64/clangarm64/clang64 `success` (jobs `153279106773`, `153279107147`, `153279107761`) ; macOS x86_64 `success` (job `153279106477`) et ARM64 `cancelled` (job `153279107036`). Les logs des deux jobs annulés sont indisponibles (`404 BlobNotFound`) : aucune cause de compilation ne peut être affirmée. Artefacts encore présents au 20/12/2026 : AppImage/AppDir Linux ARM64 (`16980495059`, `16978114177`), installeurs Windows x64/ARM64 (`16979047220`, `16979346208`), paquet MSVC x64 (`16979681427`) et ZIP macOS x86_64 (`16980315088`) ; aucun artefact Linux x86_64 ni macOS ARM64 pour cette campagne. Ces résultats ne remettent pas en cause la validation historique de PR #1 et ne valident pas les correctifs x86_64. Aucune fusion automatique des PR suivantes.
 
 ## Phase 1 — CI, compilation et packaging (P0)
 
