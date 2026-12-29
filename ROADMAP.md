@@ -46,7 +46,18 @@
 - [ ] Vérifier les artefacts réellement produits et leur contenu ; ne pas considérer un simple upload comme preuve d'installation fonctionnelle.
 - [ ] Comparer le diff de la PR avec `devel`, vérifier qu'il reste limité au problème CI et relire les workflows modifiés.
 
-**Critères de sortie :** satisfaits pour la PR #1, fusionnée après validation de Linux x86_64 et ARM64 ainsi que des plateformes Windows/macOS (head `b70b9ab3d710c4e8f7269fa8c0ba0bda68ab25e2`, merge `295fd10`). Les PR correctives restent suivies séparément. Dernière campagne disponible sur le head de PR #10 `a01553b242f6062d4b13fa4fc16dba0e4876eecb` (runs du 16/12/2026) : Linux ARM64 `success` (job `153279107004`), Linux x86_64 `cancelled` (job `153279106848`, aucune étape exécutée et aucun runner attribué dans les données du job) ; Windows MSVC x64/ARM64 `success` (jobs `153279106485`, `153279106978`) ; MSYS2 ucrt64/clangarm64/clang64 `success` (jobs `153279106773`, `153279107147`, `153279107761`) ; macOS x86_64 `success` (job `153279106477`) et ARM64 `cancelled` (job `153279107036`). Les logs des deux jobs annulés sont indisponibles (`404 BlobNotFound`) : aucune cause de compilation ne peut être affirmée. Artefacts encore présents au 20/12/2026 : AppImage/AppDir Linux ARM64 (`16980495059`, `16978114177`), installeurs Windows x64/ARM64 (`16979047220`, `16979346208`), paquet MSVC x64 (`16979681427`) et ZIP macOS x86_64 (`16980315088`) ; aucun artefact Linux x86_64 ni macOS ARM64 pour cette campagne. Ces résultats ne remettent pas en cause la validation historique de PR #1 et ne valident pas les correctifs x86_64. Aucune fusion automatique des PR suivantes.
+**Critères de sortie :** satisfaits pour la PR #1, fusionnée après validation de Linux x86_64 et ARM64 ainsi que des plateformes Windows/macOS (head `b70b9ab3d710c4e8f7269fa8c0ba0bda68ab25e2`, merge `295fd10`). Les PR correctives restent suivies séparément.
+
+Dernière campagne disponible sur le head de PR #10 `4065496133a0e7d3ca544a089e333a8a5553a61e` (runs du 20/12/2026) :
+- Linux ARM64 : `success`, job `156137269025` ; compilation Drumstick/VMPK, installation, AppDir et AppImage, uploads terminés.
+- Linux x86_64 : `cancelled`, job `156137269279` ; aucune étape exécutée et aucun runner attribué dans les données du job. Les logs sont indisponibles (`404 BlobNotFound`) ; aucune cause de compilation ne peut être affirmée.
+- Windows MSVC x64/ARM64 : `success`, jobs `156137269103` et `156137269446`.
+- Windows MSYS2 ucrt64/clang64/clangarm64 : `success`, jobs `156137269380`, `156137269305`, `156137269030`.
+- macOS x86_64/ARM64 : `success`, jobs `156137268838` et `156137269066`.
+
+Runs : [Linux](https://github.com/claudeia206/VMPK/actions/runs/50601502406), [Windows MSVC](https://github.com/claudeia206/VMPK/actions/runs/50601502402), [Windows MSYS2](https://github.com/claudeia206/VMPK/actions/runs/50601502388), [macOS](https://github.com/claudeia206/VMPK/actions/runs/50601502389). Artefacts Linux ARM64 non expirés au contrôle du 29/12/2026 : AppImage `17356860835` (SHA-256 `23f408872a0417b7b377c8a9f41402f011a9780ac1221649daf8e9707f791648`) et AppDir `17356039896` (SHA-256 `dafe4649085aec5fc74fc7df04f5ac08c354403075d043e726878c2248616cc7`), expiration le 20/03/2027. Les artefacts Windows/macOS sont listés dans le run correspondant ; aucun artefact MSYS2 n'est prévu. Cette campagne ne valide pas Linux x86_64.
+
+Le job de contrôle de branche `pull_request_target` du run `50601501423` est en `startup_failure` ; les jobs retournés ne comportent aucune étape exploitable. Il est distinct des builds applicatifs et doit être diagnostiqué séparément. Aucune fusion automatique.
 
 ## Phase 1 — CI, compilation et packaging (P0)
 
