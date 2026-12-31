@@ -59,6 +59,20 @@ Runs : [Linux](https://github.com/claudeia206/VMPK/actions/runs/50601502406), [W
 
 Le job de contrôle de branche `pull_request_target` du run `50601501423` est en `startup_failure` ; les jobs retournés ne comportent aucune étape exploitable. Il est distinct des builds applicatifs et doit être diagnostiqué séparément. Aucune fusion automatique.
 
+
+Dernière campagne disponible sur le head documentaire `65241239752f568bdc7a7519b479020fcb6796ed` (runs déclenchés le 29/12/2026, terminés le 30/12/2026) :
+- Linux ARM64 : workflow `success`, job `162366695121` ; toutes les étapes de compilation, installation, AppDir et AppImage sont terminées en succès.
+- Linux x86_64 : workflow `cancelled`, job `162366694661` ; `runner_name` vide, label `self-hosted`, aucune étape exécutée. Le job est resté sans runner attribué jusqu'à son annulation le 30/12/2026. Aucune cause de compilation n'est démontrée.
+- Windows MSVC x64/ARM64 : workflow `success` ; jobs terminés en succès.
+- Windows MSYS2 ucrt64/clang64/clangarm64 : workflow `success` ; les trois jobs terminés en succès.
+- macOS : workflow `failure`, mais les jobs ARM64 `162366694686` et x86_64 `162366695331` sont chacun `cancelled`, sans runner attribué et sans étape exécutée. Les logs individuels ne sont pas disponibles ; la cause du statut global `failure` reste indéterminée et ne peut pas être qualifiée d'échec de compilation.
+- Contrôle `pull_request_target` : run `52484409566` en `startup_failure`; aucun job exploitable n'est retourné. Ce contrôle est distinct des builds applicatifs.
+
+Runs : [Linux](https://github.com/claudeia206/VMPK/actions/runs/52484412793), [Windows MSVC](https://github.com/claudeia206/VMPK/actions/runs/52484412679), [Windows MSYS2](https://github.com/claudeia206/VMPK/actions/runs/52484412674), [macOS](https://github.com/claudeia206/VMPK/actions/runs/52484412695), [contrôle de branche](https://github.com/claudeia206/VMPK/actions/runs/52484409566).
+
+Artefacts non expirés de cette campagne : AppImage ARM64 `18130007671` (49 359 368 octets) et AppDir ARM64 `18130256446` (53 507 091 octets), expiration annoncée le 29/03/2027 ; Windows x64 `18128997889`, Windows ARM64 `18129068045`, installations MSVC x64 `18129655955` et ARM64 `18128803822`. Aucun artefact macOS n'est présent dans cette campagne. La présence d'un artefact ne prouve pas à elle seule son installation fonctionnelle. Les résultats du 29/12 ne lèvent donc ni le blocage Linux x86_64 ni le diagnostic macOS.
+
+
 ## Phase 1 — CI, compilation et packaging (P0)
 
 - [ ] Vérifier les workflows déclenchés sur PR, push, tags et branches ; contrôler les permissions minimales.
