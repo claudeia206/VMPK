@@ -181,3 +181,14 @@ Pour chaque élément :
 ---
 
 Cette roadmap est un plan évolutif. Les cases ne sont cochées qu'après validation factuelle ; les priorités peuvent changer si un bug bloquant ou une demande upstream importante apparaît.
+
+### Campagne du 31/12/2026 — head documentaire `0a9eabf74ec9ea3daff123a7a609409051a4a02a`
+
+Runs déclenchés le 31/12/2026 :
+- Linux : [run 52930651496](https://github.com/claudeia206/VMPK/actions/runs/52930651496), conclusion `cancelled`. Linux ARM64 (job `163872357274`) a terminé en `success` : installation des dépendances, CMake, vcpkg, Qt, construction et vérification Drumstick local, configuration/compilation/installation VMPK, archivage et uploads AppDir/AppImage. Linux x86_64 (job `163872356952`) est `cancelled`, sans étape exécutée ; les logs sont indisponibles (`404 BlobNotFound`). L'absence de runner attribué n'est pas explicitement exposée dans la réponse du job de cette campagne ; ne pas en déduire une cause.
+- Windows MSVC : [run 52930651504](https://github.com/claudeia206/VMPK/actions/runs/52930651504), `success` pour x64 (job `163872357337`) et ARM64 (job `163872356894`) ; compilation, packaging, installation et uploads terminés.
+- Windows MSYS2 : [run 52930651514](https://github.com/claudeia206/VMPK/actions/runs/52930651514), `success` pour clang64 (`163872356789`), ucrt64 (`163872357214`) et clangarm64 (`163872357244`). Les étapes de configuration et compilation sont terminées.
+- macOS : [run 52930651564](https://github.com/claudeia206/VMPK/actions/runs/52930651564), conclusion `failure`, mais les jobs x86_64 (`163872357582`) et ARM64 (`163872358225`) sont chacun `cancelled`, sans étape exécutée ; les logs individuels sont indisponibles (`404 BlobNotFound`). La cause du statut global `failure` reste indéterminée et ne peut pas être qualifiée d'échec de compilation.
+- Contrôle `pull_request_target` : [run 52930648316](https://github.com/claudeia206/VMPK/actions/runs/52930648316), `startup_failure`. Aucun job exploitable n'est retourné ; ce contrôle est distinct des builds applicatifs et demande un diagnostic séparé.
+
+Artefacts non expirés de cette campagne : AppImage ARM64 (49 359 368 octets) et AppDir ARM64 (53 507 769 octets), expiration annoncée le 31/03/2027 ; Windows x64 (25 378 912 octets) et ARM64 (20 383 866 octets), avec leurs archives d'installation MSVC. Aucun artefact MSYS2 ni macOS n'est retourné. Leur présence ne prouve pas à elle seule une installation fonctionnelle. Linux x86_64 reste non validé sur ce head.
