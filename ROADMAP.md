@@ -27,7 +27,7 @@
 
 | Domaine | Priorité | État | Condition de sortie |
 |---|---:|---|---|
-| Stabilisation de la PR #1 et CI multiplateforme | P0 | En cours | Linux x86_64 + ARM64 verts ; autres jobs examinés ; revue terminée |
+| Stabilisation de la PR #1 et CI multiplateforme | P0 | PR #1 fusionnée ; suivi des correctifs CI ultérieurs en cours | PR #1 validée sur Linux x86_64/ARM64, Windows MSVC, MSYS2 et macOS ; chaque PR corrective reste évaluée sur son propre head |
 | Cohérence des workflows et dépendances | P0 | En cours | Téléchargements, versions, permissions et packaging reproductibles |
 | Documentation d'installation et dépannage | P1 | À faire | Procédure testée sur les plateformes prises en charge |
 | Tests de non-régression | P1 | À faire | Tests automatisés utiles + scénarios manuels documentés |
@@ -38,15 +38,40 @@
 ## Phase 0 — Stabilisation et état des lieux (P0)
 
 - [x] Établir une roadmap en phases avec critères de sortie.
-- [ ] Finaliser la PR #1 : construction locale de Drumstick sur Linux et correction des téléchargements Windows/macOS.
-- [ ] Obtenir un résultat terminal **success** pour Linux x86_64 sur le runner Linux Mint self-hosted.
-- [x] Vérifier Linux ARM64 : le dernier résultat connu est vert.
-- [ ] Attendre et vérifier les résultats finaux Windows MSVC, Windows MSYS2 et macOS.
+- [x] Finaliser la PR #1 : construction locale de Drumstick sur Linux et correction des téléchargements Windows/macOS — fusionnée le 07/11/2026 (`295fd10`).
+- [x] Obtenir un résultat terminal **success** pour Linux x86_64 sur le runner Linux Mint self-hosted pour le head de PR #1 (`128301115613`, run `42338619625`).
+- [x] Vérifier Linux ARM64 pour le head de PR #1 (`128301115414`, run `42338619625`).
+- [x] Vérifier Windows MSVC, Windows MSYS2 et macOS pour le head de PR #1 : tous les workflows terminés en `success` (runs `42338619573`, `42338619619`, `42338619626`).
 - [ ] Examiner les logs de chaque job échoué ; distinguer problème de runner, téléchargement, dépendance, configuration, compilation et packaging.
 - [ ] Vérifier les artefacts réellement produits et leur contenu ; ne pas considérer un simple upload comme preuve d'installation fonctionnelle.
 - [ ] Comparer le diff de la PR avec `devel`, vérifier qu'il reste limité au problème CI et relire les workflows modifiés.
 
-**Critères de sortie :** les jobs requis sont terminés, les cibles Linux x86_64 et ARM64 sont vertes, les autres plateformes sont vertes ou leurs limites sont explicitement documentées ; la PR est prête pour revue. Aucune fusion automatique.
+**Critères de sortie :** satisfaits pour la PR #1, fusionnée après validation de Linux x86_64 et ARM64 ainsi que des plateformes Windows/macOS (head `b70b9ab3d710c4e8f7269fa8c0ba0bda68ab25e2`, merge `295fd10`). Les PR correctives restent suivies séparément.
+
+Dernière campagne disponible sur le head de PR #10 `4065496133a0e7d3ca544a089e333a8a5553a61e` (runs du 20/12/2026) :
+- Linux ARM64 : `success`, job `156137269025` ; compilation Drumstick/VMPK, installation, AppDir et AppImage, uploads terminés.
+- Linux x86_64 : `cancelled`, job `156137269279` ; aucune étape exécutée et aucun runner attribué dans les données du job. Les logs sont indisponibles (`404 BlobNotFound`) ; aucune cause de compilation ne peut être affirmée.
+- Windows MSVC x64/ARM64 : `success`, jobs `156137269103` et `156137269446`.
+- Windows MSYS2 ucrt64/clang64/clangarm64 : `success`, jobs `156137269380`, `156137269305`, `156137269030`.
+- macOS x86_64/ARM64 : `success`, jobs `156137268838` et `156137269066`.
+
+Runs : [Linux](https://github.com/claudeia206/VMPK/actions/runs/50601502406), [Windows MSVC](https://github.com/claudeia206/VMPK/actions/runs/50601502402), [Windows MSYS2](https://github.com/claudeia206/VMPK/actions/runs/50601502388), [macOS](https://github.com/claudeia206/VMPK/actions/runs/50601502389). Artefacts Linux ARM64 non expirés au contrôle du 29/12/2026 : AppImage `17356860835` (SHA-256 `23f408872a0417b7b377c8a9f41402f011a9780ac1221649daf8e9707f791648`) et AppDir `17356039896` (SHA-256 `dafe4649085aec5fc74fc7df04f5ac08c354403075d043e726878c2248616cc7`), expiration le 20/03/2027. Les artefacts Windows/macOS sont listés dans le run correspondant ; aucun artefact MSYS2 n'est prévu. Cette campagne ne valide pas Linux x86_64.
+
+Le job de contrôle de branche `pull_request_target` du run `50601501423` est en `startup_failure` ; les jobs retournés ne comportent aucune étape exploitable. Il est distinct des builds applicatifs et doit être diagnostiqué séparément. Aucune fusion automatique.
+
+
+Dernière campagne disponible sur le head documentaire `65241239752f568bdc7a7519b479020fcb6796ed` (runs déclenchés le 29/12/2026, terminés le 30/12/2026) :
+- Linux ARM64 : workflow `success`, job `162366695121` ; toutes les étapes de compilation, installation, AppDir et AppImage sont terminées en succès.
+- Linux x86_64 : workflow `cancelled`, job `162366694661` ; `runner_name` vide, label `self-hosted`, aucune étape exécutée. Le job est resté sans runner attribué jusqu'à son annulation le 30/12/2026. Aucune cause de compilation n'est démontrée.
+- Windows MSVC x64/ARM64 : workflow `success` ; jobs terminés en succès.
+- Windows MSYS2 ucrt64/clang64/clangarm64 : workflow `success` ; les trois jobs terminés en succès.
+- macOS : workflow `failure`, mais les jobs ARM64 `162366694686` et x86_64 `162366695331` sont chacun `cancelled`, sans runner attribué et sans étape exécutée. Les logs individuels ne sont pas disponibles ; la cause du statut global `failure` reste indéterminée et ne peut pas être qualifiée d'échec de compilation.
+- Contrôle `pull_request_target` : run `52484409566` en `startup_failure`; aucun job exploitable n'est retourné. Ce contrôle est distinct des builds applicatifs.
+
+Runs : [Linux](https://github.com/claudeia206/VMPK/actions/runs/52484412793), [Windows MSVC](https://github.com/claudeia206/VMPK/actions/runs/52484412679), [Windows MSYS2](https://github.com/claudeia206/VMPK/actions/runs/52484412674), [macOS](https://github.com/claudeia206/VMPK/actions/runs/52484412695), [contrôle de branche](https://github.com/claudeia206/VMPK/actions/runs/52484409566).
+
+Artefacts non expirés de cette campagne : AppImage ARM64 `18130007671` (49 359 368 octets) et AppDir ARM64 `18130256446` (53 507 091 octets), expiration annoncée le 29/03/2027 ; Windows x64 `18128997889`, Windows ARM64 `18129068045`, installations MSVC x64 `18129655955` et ARM64 `18128803822`. Aucun artefact macOS n'est présent dans cette campagne. La présence d'un artefact ne prouve pas à elle seule son installation fonctionnelle. Les résultats du 29/12 ne lèvent donc ni le blocage Linux x86_64 ni le diagnostic macOS.
+
 
 ## Phase 1 — CI, compilation et packaging (P0)
 
@@ -156,3 +181,14 @@ Pour chaque élément :
 ---
 
 Cette roadmap est un plan évolutif. Les cases ne sont cochées qu'après validation factuelle ; les priorités peuvent changer si un bug bloquant ou une demande upstream importante apparaît.
+
+### Campagne du 31/12/2026 — head documentaire `0a9eabf74ec9ea3daff123a7a609409051a4a02a`
+
+Runs déclenchés le 31/12/2026 :
+- Linux : [run 52930651496](https://github.com/claudeia206/VMPK/actions/runs/52930651496), conclusion `cancelled`. Linux ARM64 (job `163872357274`) a terminé en `success` : installation des dépendances, CMake, vcpkg, Qt, construction et vérification Drumstick local, configuration/compilation/installation VMPK, archivage et uploads AppDir/AppImage. Linux x86_64 (job `163872356952`) est `cancelled`, sans étape exécutée ; les logs sont indisponibles (`404 BlobNotFound`). L'absence de runner attribué n'est pas explicitement exposée dans la réponse du job de cette campagne ; ne pas en déduire une cause.
+- Windows MSVC : [run 52930651504](https://github.com/claudeia206/VMPK/actions/runs/52930651504), `success` pour x64 (job `163872357337`) et ARM64 (job `163872356894`) ; compilation, packaging, installation et uploads terminés.
+- Windows MSYS2 : [run 52930651514](https://github.com/claudeia206/VMPK/actions/runs/52930651514), `success` pour clang64 (`163872356789`), ucrt64 (`163872357214`) et clangarm64 (`163872357244`). Les étapes de configuration et compilation sont terminées.
+- macOS : [run 52930651564](https://github.com/claudeia206/VMPK/actions/runs/52930651564), conclusion `failure`, mais les jobs x86_64 (`163872357582`) et ARM64 (`163872358225`) sont chacun `cancelled`, sans étape exécutée ; les logs individuels sont indisponibles (`404 BlobNotFound`). La cause du statut global `failure` reste indéterminée et ne peut pas être qualifiée d'échec de compilation.
+- Contrôle `pull_request_target` : [run 52930648316](https://github.com/claudeia206/VMPK/actions/runs/52930648316), `startup_failure`. Aucun job exploitable n'est retourné ; ce contrôle est distinct des builds applicatifs et demande un diagnostic séparé.
+
+Artefacts non expirés de cette campagne : AppImage ARM64 (49 359 368 octets) et AppDir ARM64 (53 507 769 octets), expiration annoncée le 31/03/2027 ; Windows x64 (25 378 912 octets) et ARM64 (20 383 866 octets), avec leurs archives d'installation MSVC. Aucun artefact MSYS2 ni macOS n'est retourné. Leur présence ne prouve pas à elle seule une installation fonctionnelle. Linux x86_64 reste non validé sur ce head.
